@@ -20,7 +20,7 @@ export function depthFirstSearch<Node, LinkProps>(
   if (includeSourceNodes) {
     for (let i = 0; i < sourceNodes.length; i++) {
       const sourceNode = sourceNodes[i];
-      if (!sourceNode) continue;
+      if (sourceNode === undefined) continue;
       depthFirstVisit(graph, nodeList, visited, visiting, sourceNode, opts);
     }
     return nodeList;
@@ -28,13 +28,13 @@ export function depthFirstSearch<Node, LinkProps>(
 
   for (let i = 0; i < sourceNodes.length; i++) {
     const sourceNode = sourceNodes[i];
-    if (!sourceNode) continue;
+    if (sourceNode === undefined) continue;
     visited.add(sourceNode);
   }
 
   for (let i = 0; i < sourceNodes.length; i++) {
     const sourceNode = sourceNodes[i];
-    if (!sourceNode) continue;
+    if (sourceNode === undefined) continue;
 
     graph
       .adjacent(sourceNode)

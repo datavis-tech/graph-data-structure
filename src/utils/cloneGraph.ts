@@ -15,13 +15,13 @@ export function cloneGraph<Node, LinkProps>(
 
       const edgeWeight = graph.edgeWeights.get(source)?.get(target);
 
-      if (edgeWeight) {
+      if (edgeWeight !== undefined) {
         clone.setEdgeWeight(source, target, edgeWeight);
       }
 
       const edgeProperties = graph.getEdgeProperties(source, target);
 
-      if (edgeProperties) {
+      if (edgeProperties !== undefined) {
         clone.setEdgeProperties(source, target, edgeProperties);
       }
     });
